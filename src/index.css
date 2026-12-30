@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy: #192153;
+  --color-navy-deep: #10163B;
+  --color-navy-card: #1E275E;
+  --color-sky: #B1D2FA;
+  --color-sky-wash: #EAF2FD;
+  --color-gold: #BA905E;
+  --color-gold-ink: #825D2E;
+  --color-cream: #FFFAEE;
+  --color-panel: #F1F4F8;
+  --color-ink: #0F1633;
+  --color-ink-muted: #4A5470;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #0F1633;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #0F1633;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid #192153;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Together-inspired atmospheric light gradients tinted to ZelixAI Navy + Sky + Gold */
+.hero-atmosphere {
+  background:
+    radial-gradient(ellipse 60% 55% at 78% 42%, rgba(177, 210, 250, 0.34) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 40% 45% at 15% 20%, rgba(255, 250, 238, 0.72) 0%, rgba(255, 255, 255, 0) 65%),
+    linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 62%, #EEF5FE 100%);
+}
+
+.footer-atmosphere {
+  background:
+    radial-gradient(ellipse 55% 60% at 22% 55%, rgba(177, 210, 250, 0.5) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 45% 55% at 82% 40%, rgba(186, 144, 94, 0.22) 0%, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(180deg, #FFFFFF 0%, #F0F6FE 50%, #E7F0FD 100%);
+}
+
+.platform-frame {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(177, 210, 250, 0.65), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(186, 144, 94, 0.28), transparent 50%),
+    linear-gradient(135deg, #EDF4FE 0%, #F7F4EC 100%);
+}
+
+/* Hairline border helpers */
+.hairline {
+  border: 1px solid rgba(25, 33, 83, 0.1);
+}
+
+.hairline-dark {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Floating split navbar chrome shadow */
+.nav-pill-shadow {
+  box-shadow: 0 4px 20px -4px rgba(25, 33, 83, 0.08), 0 1px 3px rgba(25, 33, 83, 0.05);
+}
+
+/* Compact Together-style mono uppercase controls */
+.btn-mono-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.625rem;
+  padding: 0 1.25rem;
+  border-radius: 5px;
+  background-color: #192153;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-mono-primary:hover {
+  background-color: #243070;
+}
+
+.btn-mono-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.625rem;
+  padding: 0 1.25rem;
+  border-radius: 5px;
+  background-color: #ECEFF4;
+  color: #192153;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.18s ease;
+}
+
+.btn-mono-secondary:hover {
+  background-color: #E0E5EE;
+}
+
+.btn-mono-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.625rem;
+  padding: 0 1.25rem;
+  border-radius: 5px;
+  background-color: #FFFFFF;
+  color: #192153;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.18s ease;
+}
+
+.btn-mono-light:hover {
+  background-color: #EAF2FD;
+}
+
+/* Segmented 5-dash divider inspired by Together.ai */
+.segmented-divider {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+.segmented-divider > span {
+  height: 1px;
+  background-color: rgba(25, 33, 83, 0.14);
+}
+
+/* Dual-lane Ecosystem & Tech Stack Flow Animations */
+@keyframes zelix-flow-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes zelix-flow-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zelix-trace {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.flow-viewport {
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.flow-track-left {
+  display: flex;
+  width: max-content;
+  animation: zelix-flow-left 44s linear infinite;
+}
+
+.flow-track-right {
+  display: flex;
+  width: max-content;
+  animation: zelix-flow-right 50s linear infinite;
+}
+
+.flow-viewport:hover .flow-track-left,
+.flow-viewport:hover .flow-track-right,
+.flow-viewport:focus-within .flow-track-left,
+.flow-viewport:focus-within .flow-track-right,
+.flow-paused .flow-track-left,
+.flow-paused .flow-track-right {
+  animation-play-state: paused;
+}
+
+.trace-animated {
+  stroke-dasharray: 6 6;
+  animation: zelix-trace 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flow-track-left,
+  .flow-track-right,
+  .trace-animated {
+    animation: none !important;
+  }
+  .flow-viewport {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
